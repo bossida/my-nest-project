@@ -1,5 +1,6 @@
 import { Controller, Get, Render } from '@nestjs/common';
 import { AppService } from './app.service';
+import { product } from './products/product';
 
 @Controller()
 export class AppController {
@@ -13,6 +14,11 @@ export class AppController {
   @Get('mystore')
   @Render('home')
   renderPage() {
-    return { message : 'Welcome to my store!' };
+    return { product };
   } 
+
+  @Get('add-product')
+  renderAddProductPage() {
+    return null;
+  }
 }
