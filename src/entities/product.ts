@@ -11,6 +11,9 @@ export class Product {
     @Column('decimal', {nullable: false})
     price: number;
 
+    @Column({type: 'varchar', length: 255, nullable: false})
+    image: string;
+
     @CreateDateColumn()
     createdAt: Date;
 

@@ -24,10 +24,10 @@
                     <% product.forEach(product => { %>
 
                             <div class="card m-3 custom-card">
-                                <img src="<%= '/images/' + product.img %>" class="card-img-top card-image" alt="<%= product.name %>">
+                                <img src="<%= '/uploads/' + product.image %>" class="card-img-top card-image" alt="<%= product.productname %>">
                                 <div class="card-body">
                                     <div class="name-price-container">
-                                    <h3 class="card-title"><%= product.name %></h3>
+                                    <h3 class="card-title"><%= product.productname %></h3>
                                     <h4 class="card-title"><%= "$" + product.price %></h4>
 
                                 </div>

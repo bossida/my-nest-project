@@ -1,19 +1,23 @@
 import { Controller, Get, Render } from '@nestjs/common';
 import { AppService } from './app.service';
-import { product } from './products/product';
+import { ProductService } from './products/service/product/product.service';
 
 @Controller('mystore')
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  //constructor(private readonly appService: AppService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
-  }
+  constructor(private readonly productService: ProductService) {}
+
+  // @Get()
+  // getHello(): string {
+  //   return this.appService.getHello();
+  // }
 
   @Get('home')
   @Render('home')
-  renderPage() {
+  async renderPage() {
+    const product = await this.productService.getAll();
+    console.log(product);
     return { product };
   } 
 

@@ -1,0 +1,46 @@
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Redirect, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ProductDTO } from 'src/DTO/product.dto';
+import { Product } from 'src/entities/product';
+import { ProductService } from 'src/products/service/product/product.service';
+import { diskStorage } from 'multer';
+
+@Controller('product')
+export class ProductController {
+
+    constructor(private productService: ProductService) {}
+
+    @Post('create')
+    @Redirect('mystore/home')
+    @UseInterceptors(
+        FileInterceptor('image', {
+            storage: diskStorage({
+                destination: './public/uploads',
+                filename : (req, file, cb) =>{
+                    const timestamp = Date.now();
+                    cb(null, `${timestamp}-${file.originalname}`);
+                },
+            }),
+        }),
+    )
+    async addProduct(@Body()  productData: ProductDTO, @UploadedFile() file: Express.Multer.File ) {
+        if (file){
+            productData.image = file.filename;
+        }
+        await this.productService.addProduct(productData);
+        return 'Product added successfully';
+    }
+
+    @Get('getOne/:id')
+    async getOne(@Param('id', ParseIntPipe ) id: number) : Promise<Product> {
+        return await this.productService.getOne(id);
+    }
+
+    // @Get('getAll')
+    // async getAll(){
+    //     return await this.productService.getAll();
+    // }
+
+}
+
+
