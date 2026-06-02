@@ -11,8 +11,8 @@ export class ProductService {
     constructor(@InjectRepository(Product) private productRepository: Repository<Product>) {}
 
     async addProduct(newProduct: ProductDTO) {
-        const { productname, price } = newProduct;
-        const product = this.productRepository.create({ productname, price });
+        const { productname, price, image } = newProduct;
+        const product = this.productRepository.create({ productname, price, image });
         return await this.productRepository.save(product);
     }
 

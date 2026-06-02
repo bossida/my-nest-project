@@ -11,19 +11,23 @@ export class ProductController {
     constructor(private productService: ProductService) {}
 
     @Post('create')
-    @Redirect('mystore/home')
+    @Redirect('/mystore/home')
     @UseInterceptors(
         FileInterceptor('image', {
             storage: diskStorage({
                 destination: './public/uploads',
                 filename : (req, file, cb) =>{
                     const timestamp = Date.now();
+                    console.log('Uploading file:', { originalname: file.originalname, timestamp });
                     cb(null, `${timestamp}-${file.originalname}`);
                 },
             }),
         }),
     )
     async addProduct(@Body()  productData: ProductDTO, @UploadedFile() file: Express.Multer.File ) {
+        console.log('addProduct --');
+        console.log('addProduct called', { productData, file: file?.filename });
+        
         if (file){
             productData.image = file.filename;
         }
