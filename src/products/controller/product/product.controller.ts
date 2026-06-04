@@ -60,16 +60,35 @@ export class ProductController {
         if (file){
             productData.image = file.filename;
         }
-        await this.productService.updateProduct(productData);
+        await this.productService.updateProduct(productData, id);
         return 'Product added successfully';
     }
 
     @Get('getOne/:id')
     @Render('edit-product')
-    async getOne(@Param('id', ParseIntPipe ) id: number)  {
-        const product = await this.productService.getOne(id);
+    async getOneForView(@Param('id', ParseIntPipe ) id: number)  {
+        const product = await this.getOne(id);
         return {product};
     }
+
+    @Get('/rest/getOne/:id')
+    async getOne(@Param('id', ParseIntPipe ) id: number)  {
+        const product = await this.productService.getOne(id);
+        return product;
+    }
+
+    @Post('search')
+    @Render('search-product')
+    async searchProducts(@Body('query') query: string) {
+        const products = await this.productService.searchProducts(query);
+        return { products, query };
+    }
+
+    // @Get('search')
+    // @Render('search-product')
+    // async showSearch() {
+    //     return { products: [], query: '' };
+    // }
 
     // @Get('getAll')
     // async getAll(){

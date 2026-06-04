@@ -34,4 +34,10 @@ export class AppController {
     return {product};
   }
 
+  @Get('search-product')
+  @Render('search-product')
+  renderSearchProductPage() {
+    return { products: [], query: '' };
+  }
+
 }
