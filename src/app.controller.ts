@@ -1,4 +1,4 @@
-import { Controller, Get, Render } from '@nestjs/common';
+import { Controller, Get, Param, Render } from '@nestjs/common';
 import { AppService } from './app.service';
 import { ProductService } from './products/service/product/product.service';
 
@@ -27,10 +27,11 @@ export class AppController {
     return null;
   }
 
-  @Get('edit-product')
+  @Get('edit-product/:id')
   @Render('edit-product')
-  renderEditProductPage() {
-    return null;
+  renderEditProductPage(@Param('id') id: string) {
+    const product = this.productService.getOne(parseInt(id));
+    return {product};
   }
 
 }

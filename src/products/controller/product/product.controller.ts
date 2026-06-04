@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Redirect, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Redirect, Render, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ProductDTO } from 'src/DTO/product.dto';
 import { Product } from 'src/entities/product';
@@ -35,9 +35,40 @@ export class ProductController {
         return 'Product added successfully';
     }
 
+
+    @Put('update/:id')
+    @Redirect('/mystore/home')
+    @UseInterceptors(
+        FileInterceptor('image', {
+            storage: diskStorage({
+                destination: './public/uploads',
+                filename : (req, file, cb) =>{
+                    const timestamp = Date.now();
+                    console.log('Uploading file:', { originalname: file.originalname, timestamp });
+                    cb(null, `${timestamp}-${file.originalname}`);
+                },
+            }),
+        }),
+    )
+    async updateProduct(
+        @Param('id', ParseIntPipe) id: number,
+        @Body()  productData: ProductDTO, 
+        @UploadedFile() file: Express.Multer.File ) {
+        console.log('addProduct --');
+        console.log('addProduct called', { productData, file: file?.filename });
+        
+        if (file){
+            productData.image = file.filename;
+        }
+        await this.productService.updateProduct(productData);
+        return 'Product added successfully';
+    }
+
     @Get('getOne/:id')
-    async getOne(@Param('id', ParseIntPipe ) id: number) : Promise<Product> {
-        return await this.productService.getOne(id);
+    @Render('edit-product')
+    async getOne(@Param('id', ParseIntPipe ) id: number)  {
+        const product = await this.productService.getOne(id);
+        return {product};
     }
 
     // @Get('getAll')
