@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Redirect, Render, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Query, Redirect, Render, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ProductDTO } from 'src/DTO/product.dto';
 import { Product } from 'src/entities/product';
@@ -80,8 +80,14 @@ export class ProductController {
     @Post('search')
     @Render('search-product')
     async searchProducts(@Body('query') query: string) {
+        const products = await this.searchProductsMatching(query);
+        return { products};
+    }
+
+    @Get('/rest/search')
+    async searchProductsMatching(@Query('query') query: string) {
         const products = await this.productService.searchProducts(query);
-        return { products, query };
+        return  products ;
     }
 
     // @Get('search')
